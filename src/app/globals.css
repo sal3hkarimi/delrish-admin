@@ -1,0 +1,241 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Light theme: parchment paper, ink text, lapis-turquoise accent, gold ornaments. */
+:root {
+  --radius: 0.75rem;
+
+  --background: oklch(0.985 0.006 85);
+  --foreground: oklch(0.24 0.02 260);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.24 0.02 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.24 0.02 260);
+
+  --primary: oklch(0.47 0.085 200);
+  --primary-foreground: oklch(0.985 0.005 85);
+  --secondary: oklch(0.95 0.012 85);
+  --secondary-foreground: oklch(0.3 0.02 260);
+  --muted: oklch(0.955 0.01 85);
+  --muted-foreground: oklch(0.47 0.015 260);
+  --accent: oklch(0.94 0.03 195);
+  --accent-foreground: oklch(0.3 0.06 200);
+
+  --destructive: oklch(0.55 0.2 27);
+  --destructive-foreground: oklch(0.99 0 0);
+  --success: oklch(0.5 0.12 155);
+  --success-foreground: oklch(0.99 0 0);
+  --success-soft: oklch(0.95 0.04 155);
+  --warning: oklch(0.75 0.14 75);
+  --warning-foreground: oklch(0.42 0.09 60);
+  --warning-soft: oklch(0.96 0.05 85);
+
+  --gold: oklch(0.72 0.11 80);
+  --gold-foreground: oklch(0.42 0.08 70);
+
+  --border: oklch(0.9 0.012 85);
+  --input: oklch(0.87 0.014 85);
+  --ring: oklch(0.55 0.09 200);
+
+  --sidebar: oklch(0.97 0.01 85);
+  --sidebar-foreground: oklch(0.28 0.02 260);
+  --sidebar-border: oklch(0.9 0.012 85);
+
+  --inv-zwnj: oklch(0.6 0.13 200);
+  --inv-zwj: oklch(0.58 0.22 25);
+  --inv-other: oklch(0.72 0.15 70);
+}
+
+/* Dark theme: night ink with soft turquoise and warm gold. */
+.dark {
+  --background: oklch(0.17 0.015 250);
+  --foreground: oklch(0.94 0.01 85);
+  --card: oklch(0.21 0.015 250);
+  --card-foreground: oklch(0.94 0.01 85);
+  --popover: oklch(0.22 0.015 250);
+  --popover-foreground: oklch(0.94 0.01 85);
+
+  --primary: oklch(0.74 0.1 195);
+  --primary-foreground: oklch(0.18 0.02 250);
+  --secondary: oklch(0.26 0.015 250);
+  --secondary-foreground: oklch(0.92 0.01 85);
+  --muted: oklch(0.25 0.015 250);
+  --muted-foreground: oklch(0.74 0.015 85);
+  --accent: oklch(0.3 0.04 200);
+  --accent-foreground: oklch(0.93 0.03 195);
+
+  --destructive: oklch(0.66 0.19 25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --success: oklch(0.74 0.13 155);
+  --success-foreground: oklch(0.18 0.02 250);
+  --success-soft: oklch(0.3 0.05 155);
+  --warning: oklch(0.8 0.13 80);
+  --warning-foreground: oklch(0.88 0.1 85);
+  --warning-soft: oklch(0.32 0.06 75);
+
+  --gold: oklch(0.78 0.1 80);
+  --gold-foreground: oklch(0.86 0.09 85);
+
+  --border: oklch(0.3 0.015 250);
+  --input: oklch(0.35 0.015 250);
+  --ring: oklch(0.72 0.1 195);
+
+  --sidebar: oklch(0.19 0.015 250);
+  --sidebar-foreground: oklch(0.9 0.01 85);
+  --sidebar-border: oklch(0.28 0.015 250);
+
+  --inv-zwnj: oklch(0.75 0.12 200);
+  --inv-zwj: oklch(0.7 0.2 25);
+  --inv-other: oklch(0.82 0.14 80);
+}
+
+@theme inline {
+  --font-sans: var(--font-vazirmatn), ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-soft: var(--warning-soft);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --shadow-soft: 0 1px 2px 0 oklch(0.2 0.02 260 / 0.04), 0 6px 20px -8px oklch(0.2 0.02 260 / 0.12);
+
+  --animate-flash: flash-highlight 1.6s ease-out;
+
+  @keyframes flash-highlight {
+    0% {
+      box-shadow: 0 0 0 3px var(--gold);
+      background-color: color-mix(in oklch, var(--gold) 16%, transparent);
+    }
+    100% {
+      box-shadow: 0 0 0 0 transparent;
+      background-color: transparent;
+    }
+  }
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--border);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-feature-settings: 'kern';
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: color-mix(in oklch, var(--primary) 24%, transparent);
+  }
+
+  :where(a, summary, [role='button'], [tabindex]:not([tabindex='-1'])):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}
+
+/* Poem text is larger and airier than the UI text. */
+@utility poem-text {
+  font-size: 1.1875rem;
+  line-height: 2.2;
+  font-feature-settings: 'kern';
+}
+
+/* A faint dotted pattern, a quiet nod to illuminated manuscript margins. */
+@utility bg-manuscript {
+  background-image: radial-gradient(circle at 1px 1px, color-mix(in oklch, var(--gold) 24%, transparent) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+}
+
+/* Invisible-character markers: zero-width spans with an absolutely positioned bar. */
+.inv-mark {
+  position: relative;
+}
+.inv-mark::after {
+  content: '';
+  position: absolute;
+  inset-block: 0.2em;
+  inset-inline-start: -1px;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--inv-color, var(--inv-other));
+}
+.inv-mark[data-kind='zwnj'] {
+  --inv-color: var(--inv-zwnj);
+}
+.inv-mark[data-kind='zwj'] {
+  --inv-color: var(--inv-zwj);
+}
+.inv-mark[data-kind='zwj']::after {
+  width: 3px;
+}
+.inv-mark[data-kind='space'] {
+  background: color-mix(in oklch, var(--inv-other) 35%, transparent);
+  border-radius: 2px;
+}
+.inv-mark[data-kind='space']::after {
+  display: none;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+    color: black !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
